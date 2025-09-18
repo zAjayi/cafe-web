@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import './Navbar.css';
 
 const Navbar = () => {
@@ -12,11 +12,34 @@ const Navbar = () => {
         setIsOpen(false);
     };
 
+    // Close menu when clicking outside or on window resize
+    useEffect(() => {
+        const handleResize = () => {
+            if (window.innerWidth > 768) {
+                setIsOpen(false);
+            }
+        };
+
+        const handleClickOutside = (event) => {
+            if (isOpen && !event.target.closest('.navbar')) {
+                setIsOpen(false);
+            }
+        };
+
+        window.addEventListener('resize', handleResize);
+        document.addEventListener('click', handleClickOutside);
+
+        return () => {
+            window.removeEventListener('resize', handleResize);
+            document.removeEventListener('click', handleClickOutside);
+        };
+    }, [isOpen]);
+
     return (
         <nav className="navbar">
             <div className="container navbar-container">
                 <div className="navbar-logo">
-                    <a href="#home">Royal Cafe</a>
+                    <a href="#home" onClick={closeMenu}>Royal Cafe</a>
                 </div>
 
                 <div className={`navbar-menu ${isOpen ? 'active' : ''}`}>
@@ -26,14 +49,24 @@ const Navbar = () => {
                         <a href="#contact" onClick={closeMenu}>Contact</a>
                     </div>
 
-                    {/* This button will show in mobile menu */}
-                    <a href="#resort" className="resort-button" onClick={closeMenu}>
+                    <a href="#resort" className="resort-button mobile-only" onClick={closeMenu}>
                         Peace Royal Resort
                         <span className="arrow-icon">→</span>
                     </a>
                 </div>
 
-                <button className="navbar-toggle" onClick={toggleMenu} aria-label="Toggle menu">
+                {/* Desktop resort button */}
+                <a href="#resort" className="resort-button desktop-only">
+                    Peace Royal Resort
+                    <span className="arrow-icon">→</span>
+                </a>
+
+                <button
+                    className="navbar-toggle"
+                    onClick={toggleMenu}
+                    aria-label="Toggle menu"
+                    aria-expanded={isOpen}
+                >
                     <div className={`hamburger ${isOpen ? 'active' : ''}`}>
                         <span></span>
                         <span></span>

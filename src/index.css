@@ -95,6 +95,7 @@ body::before {
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
@@ -105,6 +106,8 @@ body {
   display: flex;
   flex-direction: column;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 #root {
@@ -114,16 +117,18 @@ body {
   width: 100%;
   position: relative;
   z-index: 1;
+  overflow-x: hidden;
 }
 
 main {
   flex: 1;
   position: relative;
+  width: 100%;
 }
 
 h1 {
   font-size: var(--text-4xl);
-  line-height: 1.2;
+  line-height: 1.1;
 }
 
 h2 {
@@ -211,12 +216,12 @@ button:active {
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 1.5rem;
   width: 100%;
 }
 
 section {
-  padding: 5rem 0;
+  padding: 4rem 0;
   width: 100%;
   position: relative;
 }
@@ -235,10 +240,22 @@ section {
   box-shadow: var(--shadow-lg);
 }
 
+/* Tablet Styles */
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 1.25rem;
+  }
+
+  section {
+    padding: 3.5rem 0;
+  }
+}
+
+/* Mobile Styles */
 @media (max-width: 768px) {
   :root {
-    /* Slightly smaller text on mobile */
-    --text-base: 0.9375rem;  /* 15px */
+    /* Smaller text on mobile */
+    --text-base: 0.9rem;     /* 14.4px */
     --text-lg: 1rem;         /* 16px */
     --text-xl: 1.125rem;     /* 18px */
     --text-2xl: 1.25rem;     /* 20px */
@@ -246,11 +263,65 @@ section {
     --text-4xl: 1.875rem;    /* 30px */
   }
 
+  .container {
+    padding: 0 1rem;
+  }
+
   section {
     padding: 3rem 0;
   }
-  
+
+  h1 {
+    line-height: 1.2;
+  }
+}
+
+/* Small Mobile Styles */
+@media (max-width: 480px) {
+  :root {
+    /* Even smaller text on small mobile */
+    --text-base: 0.85rem;    /* 13.6px */
+    --text-lg: 0.95rem;      /* 15.2px */
+    --text-xl: 1rem;         /* 16px */
+    --text-2xl: 1.125rem;    /* 18px */
+    --text-3xl: 1.25rem;     /* 20px */
+    --text-4xl: 1.5rem;      /* 24px */
+  }
+
   .container {
-    padding: 0 1rem;
+    padding: 0 0.75rem;
+  }
+
+  section {
+    padding: 2.5rem 0;
+  }
+
+  .card {
+    padding: 1.5rem;
+  }
+}
+
+/* Extra Small Screens */
+@media (max-width: 360px) {
+  :root {
+    /* Minimum readable sizes */
+    --text-base: 0.8rem;     /* 12.8px */
+    --text-lg: 0.9rem;       /* 14.4px */
+    --text-xl: 0.95rem;      /* 15.2px */
+    --text-2xl: 1rem;        /* 16px */
+    --text-3xl: 1.125rem;    /* 18px */
+    --text-4xl: 1.25rem;     /* 20px */
+  }
+
+  .container {
+    padding: 0 0.5rem;
+  }
+
+  section {
+    padding: 2rem 0;
+  }
+
+  .card {
+    padding: 1.25rem;
   }
 }
